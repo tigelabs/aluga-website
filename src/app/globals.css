@@ -1,26 +1,355 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── Custom fonts ── */
+@font-face {
+  font-family: "Chillax";
+  src: url("/fonts/Chillax-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* BeausiteClassic font files are not bundled; the stacks below fall back to
+   DM Sans / system-ui cleanly. Drop in the .woff2 files and re-add @font-face
+   here if/when the licensed font becomes available. */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── Design tokens ── */
+@theme {
+  /* Palette */
+  --color-cream:      #f2ecdc;   /* primary background */
+  --color-green:      #394b33;   /* logo · buttons · accents · dark sections */
+  --color-warm:       #e8e0d0;   /* tertiary section bg */
+  --color-dark:       #24262B;   /* text only — never a background */
+  --color-brown:      #5C3A28;   /* dark brown — body & secondary text */
+  --color-mocha:      #70645B;   /* warm dark brown — room cards · review section */
+
+  /* Fonts */
+  --font-chillax: "Chillax", sans-serif;
+  --font-heading: "BeausiteClassic", "DM Sans", system-ui, sans-serif;
+  --font-body:    "BeausiteClassic", "DM Sans", system-ui, sans-serif;
+  --font-sans:    var(--font-inter), "BeausiteClassic", "DM Sans", system-ui, sans-serif;
+
+  /* Animations */
+  --animate-fade-up: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fadeIn 1.1s ease forwards;
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Base ── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background-color: #f2ecdc;
+    color: #24262B;
+    font-family: "BeausiteClassic", "DM Sans", system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: "BeausiteClassic", "DM Sans", system-ui, sans-serif;
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: #24262B;
+    text-transform: uppercase;
+  }
+}
+
+/* ── Components ── */
+@layer components {
+
+  .logo {
+    font-family: "Chillax", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  /* Primary green button */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    background-color: #394b33;
+    color: #f2ecdc;
+    padding: 0.9rem 2rem;
+    font-family: "BeausiteClassic", "DM Sans", system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-primary:hover {
+    background-color: #24262B;
+    gap: 1.25rem;
+  }
+
+  /* Cream button (for green/dark section backgrounds) */
+  .btn-cream {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    background-color: #f2ecdc;
+    color: #394b33;
+    padding: 0.9rem 2rem;
+    font-family: "BeausiteClassic", "DM Sans", system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-cream:hover {
+    background-color: #fff;
+    gap: 1.25rem;
+  }
+
+  /* Outline button */
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    border: 1.5px solid #394b33;
+    color: #394b33;
+    padding: 0.9rem 2rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    background: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-outline:hover {
+    background-color: #394b33;
+    color: #f2ecdc;
+    gap: 1.25rem;
+  }
+
+  /* Ghost link */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #5C3A28;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-ghost:hover {
+    color: #24262B;
+    gap: 1rem;
+  }
+
+  /* Pill button — stays fully rounded by design */
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1.5px solid currentColor;
+    border-radius: 9999px;
+    padding: 0.5rem 1.4rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 350ms cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  /* Section label */
+  .section-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #5C3A28;
+  }
+
+  /* Scroll fade-up */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Divider */
+  .thin-rule {
+    border-top: 1px solid rgba(92,58,40,0.15);
+  }
+
+  /* Card hover — generic lift + shadow */
+  .card-hover {
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 400ms ease,
+                border-color 400ms ease;
+    will-change: transform;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -20px rgba(36,38,43,0.25);
+  }
+
+  /* Card hover — for cards on dark/green backgrounds */
+  .card-hover-dark {
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 400ms ease,
+                border-color 400ms ease;
+  }
+  .card-hover-dark:hover {
+    transform: translateY(-4px);
+    background-color: rgba(255,255,255,0.11) !important;
+    border-color: rgba(242,236,220,0.22) !important;
+  }
+
+  /* Card hover — for mocha/beige cards on light backgrounds */
+  .card-hover-mocha {
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 400ms ease,
+                box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card-hover-mocha:hover {
+    transform: translateY(-4px);
+    background-color: rgba(112,100,91,0.5) !important;
+    box-shadow: 0 18px 40px -20px rgba(92,58,40,0.3);
+  }
+
+  /* Card hover — for cream/light cards */
+  .card-hover-cream {
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 400ms ease,
+                box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card-hover-cream:hover {
+    transform: translateY(-4px);
+    background-color: #fff !important;
+    box-shadow: 0 18px 40px -20px rgba(36,38,43,0.18);
+  }
+
+  /* FAQ item hover */
+  .faq-item {
+    transition: background-color 300ms ease, transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .faq-item:hover {
+    background-color: #455a3f !important;
+    transform: translateX(4px);
+  }
+  /* FAQ item — light bg variant */
+  .faq-item-light {
+    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 300ms ease;
+  }
+  .faq-item-light:hover {
+    transform: translateX(4px);
+    border-top-color: #394b33 !important;
+  }
+
+  /* Review tile hover — subtle lift */
+  .review-tile {
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .review-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -20px rgba(0,0,0,0.35);
+  }
+
+  /* Larger, more horizontal button — premium hero/CTA feel */
+  .btn-lg {
+    padding: 1.05rem 2.75rem;
+    font-size: 0.8rem;
+  }
+
+  /* Minimal underline input — for forms on green/dark backgrounds */
+  .input-minimal {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(242,236,220,0.22);
+    border-radius: 0;
+    color: #f2ecdc;
+    padding: 0.85rem 0.15rem;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .input-minimal:focus {
+    border-bottom-color: rgba(242,236,220,0.8);
+  }
+  .input-minimal::placeholder {
+    color: rgba(242,236,220,0.3);
+  }
+  .input-minimal option {
+    background: #394b33;
+    color: #f2ecdc;
+  }
+}
+
+/* ── Utilities ── */
+@layer utilities {
+  .text-display-2xl {
+    font-size: clamp(3.5rem, 8.5vw, 7.5rem);
+    line-height: 0.93;
+    letter-spacing: -0.03em;
+  }
+  .text-display-xl {
+    font-size: clamp(2.4rem, 5vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+  }
+  .text-display-lg {
+    font-size: clamp(2rem, 4vw, 4rem);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+  }
+  .text-display-md {
+    font-size: clamp(1.6rem, 2.8vw, 2.8rem);
+    line-height: 1.07;
+    letter-spacing: -0.015em;
+  }
+  .section-spacing {
+    padding-top: clamp(5rem, 10vw, 9rem);
+    padding-bottom: clamp(5rem, 10vw, 9rem);
+  }
+  /* Roomier vertical rhythm — calmer, more premium */
+  .section-spacing-lg {
+    padding-top: clamp(7rem, 14vw, 13rem);
+    padding-bottom: clamp(7rem, 14vw, 13rem);
+  }
 }

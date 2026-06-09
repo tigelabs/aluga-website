@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# large local video master (do not push — exceeds GitHub 100MB limit)
+/public/images/Hero-source-4k.mp4
+
+# Claude Code local data
+/.claude/

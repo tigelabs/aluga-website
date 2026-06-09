@@ -1,0 +1,15 @@
+{
+  "name": "ALUGA — Furnished Rooms in Barcelona",
+  "short_name": "ALUGA",
+  "description": "Fully furnished private rooms in El Born, Barcelona. Mid-term stays from 31 days, all utilities included.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f2ecdc",
+  "theme_color": "#394b33",
+  "lang": "en",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/favicon.ico", "sizes": "32x32", "type": "image/x-icon" }
+  ]
+}

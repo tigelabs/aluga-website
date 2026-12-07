@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const BASE_URL = "https://www.aluga.es";
+const BASE_URL = "https://alugahomes.com";
 
 export const metadata: Metadata = {
   title: "Contact ALUGA — Furnished Rooms & Property Management Barcelona",

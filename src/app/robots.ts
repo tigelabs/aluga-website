@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/checkin/", "/checkout/"],
       },
     ],
-    sitemap: "https://www.aluga.es/sitemap.xml",
-    host: "https://www.aluga.es",
+    sitemap: "https://alugahomes.com/sitemap.xml",
+    host: "https://alugahomes.com",
   };
 }

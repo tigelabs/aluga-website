@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n";
 
-const BASE_URL = "https://www.aluga.es";
+const BASE_URL = "https://alugahomes.com";
 
 export const viewport: Viewport = {
   themeColor: [

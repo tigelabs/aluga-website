@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://www.aluga.es";
+const BASE_URL = "https://alugahomes.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
